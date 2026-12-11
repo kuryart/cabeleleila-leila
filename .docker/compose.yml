@@ -1,0 +1,9 @@
+name: cabeleleila-leila
+
+services:
+    mailpit:
+        container_name: cabeleleila_leila_mailpit
+        image: "axllent/mailpit:latest"
+        ports:
+            - "1025:1025"
+            - "8025:8025"
