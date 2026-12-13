@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Service;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -12,9 +13,13 @@ class ServiceRequest extends FormRequest
         return $this->user()?->isAdmin() ?? false;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
-        $serviceId = $this->route('service')?->id;
+        $service = $this->route('service');
+        $serviceId = $service instanceof Service ? $service->id : null;
 
         return [
             'name' => ['required', 'string', 'max:100', Rule::unique('services', 'name')->ignore($serviceId)],

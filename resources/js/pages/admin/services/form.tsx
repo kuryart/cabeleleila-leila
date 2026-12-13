@@ -1,20 +1,19 @@
-import { Head, Link, useForm } from "@inertiajs/react";
-import { useState } from "react";
-import AppLayout from "@/layouts/app-layout";
-import type { Service } from "@/types/service";
+import { Head, Link, useForm } from '@inertiajs/react';
+import { useState } from 'react';
+import type { Service } from '@/types/service';
 import {
     index as servicesIndex,
     update as servicesUpdate,
     store as servicesStore,
-} from "@/actions/App/Http/Controllers/Admin/ServiceController";
+} from '@/actions/App/Http/Controllers/Admin/ServiceController';
 
 type Props = { service: Service | null };
 
 export default function ServiceForm({ service }: Props) {
     const isEdit = !!service;
     const { data, setData, post, put, processing, errors } = useForm({
-        name: service?.name ?? "",
-        description: service?.description ?? "",
+        name: service?.name ?? '',
+        description: service?.description ?? '',
         duration_minutes: service?.duration_minutes ?? 60,
         price_cents: service?.price_cents ?? 0,
         active: service?.active ?? true,
@@ -31,10 +30,10 @@ export default function ServiceForm({ service }: Props) {
 
     return (
         <div className="ml-4">
-            <Head title={isEdit ? "Editar serviço" : "Novo serviço"} />
+            <Head title={isEdit ? 'Editar serviço' : 'Novo serviço'} />
 
-            <h1 className="text-2xl font-semibold mb-6">
-                {isEdit ? "Editar serviço" : "Novo serviço"}
+            <h1 className="mb-6 text-2xl font-semibold">
+                {isEdit ? 'Editar serviço' : 'Novo serviço'}
             </h1>
 
             <form onSubmit={submit} className="max-w-2xl space-y-4">
@@ -42,7 +41,7 @@ export default function ServiceForm({ service }: Props) {
                     <input
                         type="text"
                         value={data.name}
-                        onChange={(e) => setData("name", e.target.value)}
+                        onChange={(e) => setData('name', e.target.value)}
                         className="w-full rounded-md border px-3 py-2"
                         maxLength={100}
                     />
@@ -51,7 +50,7 @@ export default function ServiceForm({ service }: Props) {
                 <Field label="Descrição (opcional)" error={errors.description}>
                     <textarea
                         value={data.description}
-                        onChange={(e) => setData("description", e.target.value)}
+                        onChange={(e) => setData('description', e.target.value)}
                         className="w-full rounded-md border px-3 py-2"
                         rows={3}
                         maxLength={1000}
@@ -70,8 +69,8 @@ export default function ServiceForm({ service }: Props) {
                         value={data.duration_minutes}
                         onChange={(e) =>
                             setData(
-                                "duration_minutes",
-                                parseInt(e.target.value || "0"),
+                                'duration_minutes',
+                                parseInt(e.target.value || '0'),
                             )
                         }
                         className="w-full rounded-md border px-3 py-2"
@@ -81,7 +80,7 @@ export default function ServiceForm({ service }: Props) {
                 <Field label="Preço" error={errors.price_cents}>
                     <PriceInput
                         value={data.price_cents}
-                        onChange={(cents) => setData("price_cents", cents)}
+                        onChange={(cents) => setData('price_cents', cents)}
                     />
                 </Field>
 
@@ -91,7 +90,7 @@ export default function ServiceForm({ service }: Props) {
                             type="checkbox"
                             checked={data.active}
                             onChange={(e) =>
-                                setData("active", e.target.checked)
+                                setData('active', e.target.checked)
                             }
                         />
                         <span>Serviço ativo (aparece para os clientes)</span>
@@ -104,7 +103,7 @@ export default function ServiceForm({ service }: Props) {
                         disabled={processing}
                         className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50"
                     >
-                        {isEdit ? "Salvar" : "Criar"}
+                        {isEdit ? 'Salvar' : 'Criar'}
                     </button>
                     <Link
                         href={servicesIndex()}
@@ -130,12 +129,12 @@ function Field({
     return (
         <div>
             {label && (
-                <label className="block text-sm font-medium mb-1">
+                <label className="mb-1 block text-sm font-medium">
                     {label}
                 </label>
             )}
             {children}
-            {error && <p className="text-sm text-red-600 mt-1">{error}</p>}
+            {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
         </div>
     );
 }
@@ -148,12 +147,12 @@ function PriceInput({
     onChange: (cents: number) => void;
 }) {
     const [display, setDisplay] = useState(
-        value > 0 ? (value / 100).toFixed(2).replace(".", ",") : "",
+        value > 0 ? (value / 100).toFixed(2).replace('.', ',') : '',
     );
 
     return (
         <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none">
+            <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground">
                 R$
             </span>
             <input
@@ -163,23 +162,23 @@ function PriceInput({
                 onChange={(e) => {
                     const raw = e.target.value;
                     setDisplay(raw);
-                    const clean = raw.replace(/[^\d,]/g, "").replace(",", ".");
-                    const cents = Math.round(parseFloat(clean || "0") * 100);
+                    const clean = raw.replace(/[^\d,]/g, '').replace(',', '.');
+                    const cents = Math.round(parseFloat(clean || '0') * 100);
                     onChange(Number.isFinite(cents) ? cents : 0);
                 }}
                 onBlur={() => {
-                    if (display === "") return;
+                    if (display === '') return;
                     const clean = display
-                        .replace(/[^\d,]/g, "")
-                        .replace(",", ".");
-                    const cents = Math.round(parseFloat(clean || "0") * 100);
+                        .replace(/[^\d,]/g, '')
+                        .replace(',', '.');
+                    const cents = Math.round(parseFloat(clean || '0') * 100);
                     setDisplay(
                         cents > 0
-                            ? (cents / 100).toFixed(2).replace(".", ",")
-                            : "",
+                            ? (cents / 100).toFixed(2).replace('.', ',')
+                            : '',
                     );
                 }}
-                className="w-full rounded-md border pl-10 pr-3 py-2"
+                className="w-full rounded-md border py-2 pr-3 pl-10"
                 placeholder="0,00"
             />
         </div>

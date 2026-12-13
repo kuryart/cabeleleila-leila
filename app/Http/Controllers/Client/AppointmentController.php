@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Client\StoreAppointmentRequest;
 use App\Http\Requests\Client\UpdateAppointmentRequest;
 use App\Models\Appointment;
+use App\Models\AppointmentService;
 use App\Models\Service;
 use App\Models\User;
 use App\Services\AppointmentScheduler;
@@ -75,6 +76,7 @@ class AppointmentController extends Controller
     {
         $scheduledAt = Date::createFromFormat('Y-m-d H:i', "{$request->date} {$request->time}");
 
+        /** @var User $client */
         $client = $request->user()->isAdmin()
             ? User::findOrFail($request->client_id)
             : $request->user();
@@ -158,6 +160,9 @@ class AppointmentController extends Controller
         return redirect()->route('appointments.show', $appointment);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function present(Appointment $appointment): array
     {
         $appointment->loadMissing(['items.service', 'client', 'confirmedBy']);
@@ -181,7 +186,7 @@ class AppointmentController extends Controller
             'can_confirm' => request()->user()?->can('confirm', $appointment) ?? false,
             'can_reopen' => request()->user()?->can('reopen', $appointment) ?? false,
             'can_update_item_status' => request()->user()?->can('updateItemStatus', $appointment) ?? false,
-            'items' => $appointment->items->map(fn ($item) => [
+            'items' => $appointment->items->map(fn (AppointmentService $item) => [
                 'id' => $item->id,
                 'service_name' => $item->service->name,
                 'duration_minutes' => $item->duration_minutes_at_booking,

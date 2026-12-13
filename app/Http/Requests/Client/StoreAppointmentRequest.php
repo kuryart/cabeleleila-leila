@@ -12,6 +12,9 @@ class StoreAppointmentRequest extends FormRequest
         return $this->user() !== null;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         $isAdmin = $this->user()->isAdmin();

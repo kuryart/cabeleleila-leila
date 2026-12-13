@@ -8,6 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ForcePasswordChange
 {
+    /** @var array<int, string> */
     protected array $allowedRoutes = [
         'security.edit',
         'user-password.update',

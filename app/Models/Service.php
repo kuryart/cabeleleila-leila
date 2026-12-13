@@ -34,6 +34,10 @@ class Service extends Model
         ];
     }
 
+    /**
+     * @param  Builder<Service>  $query
+     * @return Builder<Service>
+     */
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('active', true);
