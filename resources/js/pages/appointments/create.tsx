@@ -8,11 +8,15 @@ import { store as appointmentsStore } from "@/actions/App/Http/Controllers/Clien
 import type { Service } from "@/types/service";
 import type { Slot } from "@/types/appointment";
 
+type Client = { id: number; name: string };
+
 type Props = {
     availableDates: string[];
     services: Service[];
     slotsEndpoint: string;
     suggestEndpoint: string;
+    is_admin: boolean;
+    clients: Client[];
 };
 
 const toYmd = (d: Date) => {
@@ -27,6 +31,8 @@ export default function CreateAppointment({
     services,
     slotsEndpoint,
     suggestEndpoint,
+    is_admin,
+    clients,
 }: Props) {
     const [date, setDate] = useState<Date | undefined>();
     const [time, setTime] = useState<string | null>(null);
@@ -43,10 +49,12 @@ export default function CreateAppointment({
         [availableDates],
     );
 
+    // 💡 client_id incluído no formulário desde o início
     const { data, setData, post, processing, errors } = useForm({
         date: "",
         time: "",
         service_ids: [] as number[],
+        client_id: "" as string,
     });
 
     useEffect(() => {
@@ -144,8 +152,16 @@ export default function CreateAppointment({
         return !availableDateSet.has(toYmd(d));
     };
 
+    // 💡 Se for admin, exige cliente selecionado
+    const isSubmitDisabled =
+        processing ||
+        !date ||
+        !time ||
+        serviceIds.length === 0 ||
+        (is_admin && !data.client_id);
+
     return (
-        <>
+        <div className="ml-5 mr-5">
             <Head title="Novo agendamento" />
 
             <h1 className="text-2xl font-semibold mb-6">Novo agendamento</h1>
@@ -154,6 +170,36 @@ export default function CreateAppointment({
                 onSubmit={submit}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-6"
             >
+                {/* 💡 Card do cliente separado, no topo do grid */}
+                {is_admin && (
+                    <Card className="lg:col-span-2">
+                        <CardHeader>
+                            <CardTitle>Para qual cliente?</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <select
+                                value={data.client_id}
+                                onChange={(e) =>
+                                    setData("client_id", e.target.value)
+                                }
+                                className="w-full rounded-md border px-3 py-2"
+                            >
+                                <option value="">Selecione um cliente…</option>
+                                {clients.map((c) => (
+                                    <option key={c.id} value={c.id}>
+                                        {c.name}
+                                    </option>
+                                ))}
+                            </select>
+                            {errors.client_id && (
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.client_id}
+                                </p>
+                            )}
+                        </CardContent>
+                    </Card>
+                )}
+
                 <Card>
                     <CardHeader>
                         <CardTitle>1. Escolha a data</CardTitle>
@@ -284,6 +330,18 @@ export default function CreateAppointment({
                             <CardTitle>Resumo</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-1 text-sm">
+                            {is_admin && data.client_id && (
+                                <p>
+                                    <strong>Cliente:</strong>{" "}
+                                    {
+                                        clients.find(
+                                            (c) =>
+                                                c.id.toString() ===
+                                                data.client_id,
+                                        )?.name
+                                    }
+                                </p>
+                            )}
                             {date && time && (
                                 <p>
                                     <strong>Quando:</strong>{" "}
@@ -309,19 +367,11 @@ export default function CreateAppointment({
                 )}
 
                 <div className="lg:col-span-2 flex justify-end">
-                    <Button
-                        type="submit"
-                        disabled={
-                            processing ||
-                            !date ||
-                            !time ||
-                            serviceIds.length === 0
-                        }
-                    >
+                    <Button type="submit" disabled={isSubmitDisabled}>
                         {processing ? "Salvando…" : "Confirmar agendamento"}
                     </Button>
                 </div>
             </form>
-        </>
+        </div>
     );
 }

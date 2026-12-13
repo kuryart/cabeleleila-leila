@@ -119,7 +119,7 @@ export default function EditAppointment({
     }
 
     return (
-        <>
+        <div className="mr-5 ml-5">
             <Head title="Editar agendamento" />
 
             <h1 className="text-2xl font-semibold mb-6">Editar agendamento</h1>
@@ -228,6 +228,6 @@ export default function EditAppointment({
                     </Button>
                 </div>
             </form>
-        </>
+        </div>
     );
 }

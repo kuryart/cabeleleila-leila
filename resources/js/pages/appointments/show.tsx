@@ -61,14 +61,15 @@ export default function ShowAppointment({
 
     const handleItemStatus = (itemId: number, status: ServiceStatus) => {
         router.patch(
-            adminUpdateItemStatus(appointment.id, itemId).url,
+            adminUpdateItemStatus({ appointment: appointment.id, item: itemId })
+                .url,
             { status },
             { preserveScroll: true },
         );
     };
 
     return (
-        <AppLayout>
+        <div className="mr-5 ml-5">
             <Head title="Agendamento" />
 
             <div className="flex items-center justify-between mb-6">
@@ -200,6 +201,6 @@ export default function ShowAppointment({
                     </div>
                 </CardContent>
             </Card>
-        </AppLayout>
+        </div>
     );
 }

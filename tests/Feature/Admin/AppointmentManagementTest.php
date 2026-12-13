@@ -85,7 +85,7 @@ class AppointmentManagementTest extends TestCase
 
         $response = $this->actingAs($client)->post("/admin/appointments/{$appointment->id}/confirm");
 
-        $response->assertStatus(302); // redirect do middleware admin
+        $response->assertStatus(403);
         $this->assertSame(AppointmentStatus::Pending, $appointment->fresh()->status);
     }
 
@@ -114,7 +114,6 @@ class AppointmentManagementTest extends TestCase
         $appointment = $this->scheduler->createSafely($client, [$service->id], now()->addDays(3));
         $item = $appointment->items->first();
 
-        // pending → completed não é permitido
         $response = $this->actingAs($admin)->patch(
             "/admin/appointments/{$appointment->id}/items/{$item->id}/status",
             ['status' => 'completed']

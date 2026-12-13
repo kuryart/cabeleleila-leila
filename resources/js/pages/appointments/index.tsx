@@ -14,7 +14,7 @@ import type {
     AppointmentStatus,
     Paginated,
 } from "@/types/appointment";
-import { confirm as adminConfirm } from '@/actions/App/Http/Controllers/Admin/AppointmentActionController';
+import { confirm as adminConfirm } from "@/actions/App/Http/Controllers/Admin/AppointmentActionController";
 
 type Props = {
     appointments: Paginated<Appointment>;
@@ -96,7 +96,7 @@ export default function AppointmentsIndex({
     };
 
     return (
-        <>
+        <div className="ml-5 mr-5">
             <Head title="Meus agendamentos" />
 
             <div className="flex items-center justify-between mb-6">
@@ -142,7 +142,11 @@ export default function AppointmentsIndex({
                     </Button>
                 </div>
 
-                <div className="flex flex-wrap items-end gap-2">
+                <div
+                    className={`grid grid-cols-1 sm:grid-cols-2 ${
+                        is_admin ? "lg:grid-cols-5" : "lg:grid-cols-4"
+                    } gap-3 items-end`}
+                >
                     <div>
                         <label className="block text-xs font-medium mb-1">
                             De
@@ -151,9 +155,10 @@ export default function AppointmentsIndex({
                             type="date"
                             value={from}
                             onChange={(e) => setFrom(e.target.value)}
-                            className="rounded-md border px-3 py-2 text-sm"
+                            className="w-full rounded-md border px-3 py-2 text-sm"
                         />
                     </div>
+
                     <div>
                         <label className="block text-xs font-medium mb-1">
                             Até
@@ -162,9 +167,10 @@ export default function AppointmentsIndex({
                             type="date"
                             value={to}
                             onChange={(e) => setTo(e.target.value)}
-                            className="rounded-md border px-3 py-2 text-sm"
+                            className="w-full rounded-md border px-3 py-2 text-sm"
                         />
                     </div>
+
                     <div>
                         <label className="block text-xs font-medium mb-1">
                             Status
@@ -177,7 +183,7 @@ export default function AppointmentsIndex({
                                         .value as AppointmentFilters["status"],
                                 )
                             }
-                            className="rounded-md border px-3 py-2 text-sm"
+                            className="w-full rounded-md border px-3 py-2 text-sm"
                         >
                             <option value="">Todos</option>
                             {(
@@ -190,24 +196,32 @@ export default function AppointmentsIndex({
                                 </option>
                             ))}
                         </select>
-                        {is_admin && (
-                            <div>
-                                <label className="block text-xs font-medium mb-1">
-                                    Cliente
-                                </label>
-                                <input
-                                    type="text"
-                                    value={client}
-                                    onChange={(e) => setClient(e.target.value)}
-                                    placeholder="Nome do cliente"
-                                    className="rounded-md border px-3 py-2 text-sm"
-                                />
-                            </div>
-                        )}
                     </div>
-                    <Button type="button" onClick={() => applyFilters()}>
-                        Filtrar
-                    </Button>
+
+                    {is_admin && (
+                        <div>
+                            <label className="block text-xs font-medium mb-1">
+                                Cliente
+                            </label>
+                            <input
+                                type="text"
+                                value={client}
+                                onChange={(e) => setClient(e.target.value)}
+                                placeholder="Nome do cliente"
+                                className="w-full rounded-md border px-3 py-2 text-sm"
+                            />
+                        </div>
+                    )}
+
+                    <div>
+                        <Button
+                            type="button"
+                            onClick={() => applyFilters()}
+                            className="w-full"
+                        >
+                            Filtrar
+                        </Button>
+                    </div>
                 </div>
             </div>
 
@@ -249,6 +263,11 @@ export default function AppointmentsIndex({
                                             {a.scheduled_at_label}
                                         </Link>
                                     </td>
+                                    {is_admin && (
+                                        <td className="px-4 py-3">
+                                            {a.client_name}
+                                        </td>
+                                    )}
                                     <td className="px-4 py-3">
                                         {a.items
                                             .map((i) => i.service_name)
@@ -280,11 +299,37 @@ export default function AppointmentsIndex({
                                                 href={
                                                     appointmentsEdit(a.id).url
                                                 }
-                                                className="text-primary hover:underline"
+                                                className="text-primary hover:underline mr-3"
                                             >
                                                 Editar
                                             </Link>
                                         )}
+                                        {a.can_confirm &&
+                                            a.status === "pending" && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        if (
+                                                            confirm(
+                                                                "Confirmar este agendamento? O cliente receberá um e-mail.",
+                                                            )
+                                                        ) {
+                                                            router.post(
+                                                                adminConfirm(
+                                                                    a.id,
+                                                                ).url,
+                                                                {},
+                                                                {
+                                                                    preserveScroll: true,
+                                                                },
+                                                            );
+                                                        }
+                                                    }}
+                                                    className="text-green-700 hover:underline font-medium"
+                                                >
+                                                    Confirmar
+                                                </button>
+                                            )}
                                     </td>
                                 </tr>
                             ))}
@@ -294,7 +339,7 @@ export default function AppointmentsIndex({
             )}
 
             <Pagination pagination={appointments} />
-        </>
+        </div>
     );
 }
 

@@ -8,6 +8,7 @@ use App\Http\Requests\Client\StoreAppointmentRequest;
 use App\Http\Requests\Client\UpdateAppointmentRequest;
 use App\Models\Appointment;
 use App\Models\Service;
+use App\Models\User;
 use App\Services\AppointmentScheduler;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -58,11 +59,15 @@ class AppointmentController extends Controller
 
     public function create(Request $request): Response
     {
+        $isAdmin = $request->user()->isAdmin();
+
         return Inertia::render('appointments/create', [
             'availableDates' => $this->scheduler->availableDates(60),
             'services' => Service::active()->orderBy('name')->get(),
             'slotsEndpoint' => route('appointments.slots'),
             'suggestEndpoint' => route('appointments.suggest'),
+            'is_admin' => $isAdmin,
+            'clients' => $isAdmin ? User::where('role', 'client')->orderBy('name')->get(['id', 'name']) : [],
         ]);
     }
 
@@ -70,11 +75,16 @@ class AppointmentController extends Controller
     {
         $scheduledAt = Date::createFromFormat('Y-m-d H:i', "{$request->date} {$request->time}");
 
+        $client = $request->user()->isAdmin()
+            ? User::findOrFail($request->client_id)
+            : $request->user();
+
         try {
             $appointment = $this->scheduler->createSafely(
-                $request->user(),
+                $client,
                 $request->service_ids,
                 $scheduledAt,
+                $request->user(), // createdBy
             );
         } catch (SlotUnavailableException $e) {
             return back()->withErrors(['time' => $e->getMessage()])->withInput();
@@ -169,6 +179,7 @@ class AppointmentController extends Controller
             'can_change' => request()->user()?->can('update', $appointment) ?? false,
             'can_cancel' => request()->user()?->can('cancel', $appointment) ?? false,
             'can_confirm' => request()->user()?->can('confirm', $appointment) ?? false,
+            'can_reopen' => request()->user()?->can('reopen', $appointment) ?? false,
             'can_update_item_status' => request()->user()?->can('updateItemStatus', $appointment) ?? false,
             'items' => $appointment->items->map(fn ($item) => [
                 'id' => $item->id,

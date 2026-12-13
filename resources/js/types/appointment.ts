@@ -1,4 +1,3 @@
-export type { Paginated } from "./pagination";
 export type AppointmentStatus =
     "pending" | "confirmed" | "completed" | "cancelled" | "no_show";
 export type ServiceStatus =
@@ -25,12 +24,16 @@ export type Appointment = {
     total_formatted: string;
     notes: string | null;
     confirmed_at: string | null;
+    confirmed_at_label: string | null;
+    confirmed_by_name: string | null;
+    client_name: string | null;
     can_change: boolean;
     can_cancel: boolean;
+    can_confirm: boolean;
+    can_update_item_status: boolean;
+    can_reopen: boolean;
     items: AppointmentItem[];
 };
-
-export type Slot = { time: string; available: boolean };
 
 export type AppointmentFilters = {
     from: string;
@@ -38,3 +41,5 @@ export type AppointmentFilters = {
     status: "" | AppointmentStatus;
     client: string;
 };
+
+export type Slot = { time: string; available: boolean };

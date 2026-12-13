@@ -2,13 +2,20 @@
 
 use App\Http\Controllers\Client\AppointmentController;
 use App\Http\Controllers\Client\AvailabilityController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', function (Request $request) {
+        if ($request->user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return inertia('dashboard');
+    })->name('dashboard');
 
     // Disponibilidade
     Route::get('/agendar/slots', [AvailabilityController::class, 'slots'])

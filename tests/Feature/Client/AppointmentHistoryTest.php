@@ -47,14 +47,14 @@ class AppointmentHistoryTest extends TestCase
 
     public function test_filters_by_date_range(): void
     {
-        $client  = User::factory()->create();
+        $client = User::factory()->create();
         $service = Service::factory()->create();
 
-        $inside  = $this->scheduler->createSafely($client, [$service->id], now()->addDays(5)->setTime(10, 0));
+        $inside = $this->scheduler->createSafely($client, [$service->id], now()->addDays(5)->setTime(10, 0));
         $outside = $this->scheduler->createSafely($client, [$service->id], now()->addDays(45)->setTime(10, 0));
 
         $from = now()->addDays(3)->toDateString();
-        $to   = now()->addDays(7)->toDateString();
+        $to = now()->addDays(7)->toDateString();
 
         $response = $this->actingAs($client)->get("/agendamentos?from={$from}&to={$to}");
 
@@ -69,12 +69,12 @@ class AppointmentHistoryTest extends TestCase
 
     public function test_filters_by_status(): void
     {
-        $client  = User::factory()->create();
+        $client = User::factory()->create();
         $service = Service::factory()->create();
 
-        $pending   = $this->scheduler->createSafely($client, [$service->id], now()->addDays(5)->setTime(10, 0));
+        $pending = $this->scheduler->createSafely($client, [$service->id], now()->addDays(5)->setTime(10, 0));
         $confirmed = $this->scheduler->createSafely($client, [$service->id], now()->addDays(5)->setTime(14, 0));
-        $confirmed->update(['status' => \App\Enums\AppointmentStatus::Confirmed]);
+        $confirmed->update(['status' => AppointmentStatus::Confirmed]);
 
         $response = $this->actingAs($client)->get('/agendamentos?status=confirmed');
 
@@ -90,9 +90,8 @@ class AppointmentHistoryTest extends TestCase
     public function test_pagination_preserves_filters(): void
     {
         $client = User::factory()->create();
-        $service = Service::factory()->create();
+        $service = Service::factory()->create(['duration_minutes' => 30]);
 
-        // Cria 20 agendamentos para forçar 2 páginas (15 por página)
         for ($i = 0; $i < 20; $i++) {
             $this->scheduler->createSafely(
                 $client,

@@ -5,6 +5,10 @@ namespace App\Services;
 use App\Enums\AppointmentStatus;
 use App\Enums\ServiceStatus;
 use App\Exceptions\SlotUnavailableException;
+use App\Mail\AppointmentCancelled;
+use App\Mail\AppointmentConfirmed;
+use App\Mail\AppointmentCreated;
+use App\Mail\AppointmentRescheduled;
 use App\Models\ActivityLog;
 use App\Models\Appointment;
 use App\Models\AppointmentService;
@@ -13,6 +17,7 @@ use App\Models\Service;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class AppointmentScheduler
 {
@@ -50,6 +55,9 @@ class AppointmentScheduler
                 'duration_minutes_at_booking' => $s->duration_minutes,
             ])->all()
         );
+
+        $appointment->loadMissing(['items.service', 'client']);
+        Mail::to($client->email)->queue(new AppointmentCreated($appointment));
 
         return $appointment->fresh(['items.service', 'client']);
     }
@@ -159,6 +167,9 @@ class AppointmentScheduler
                 );
             }
 
+            $appointment->refresh()->loadMissing(['items.service', 'client']);
+            Mail::to($appointment->client->email)->queue(new AppointmentRescheduled($appointment));
+
             return $appointment->fresh(['items.service', 'client']);
         });
     }
@@ -239,7 +250,7 @@ class AppointmentScheduler
             throw new SlotUnavailableException(
                 $isAdmin
                     ? 'Este agendamento já foi finalizado e não pode ser cancelado.'
-                    : 'Cancelamentos só podem ser feitos até '.config('salon.client_change_window_days', 2).' dias antes. Ligue para o salão.'
+                    : 'Cancelamentos só podem ser feitos até ' . config('salon.client_change_window_days', 2) . ' dias antes. Ligue para o salão.'
             );
         }
 
@@ -247,7 +258,12 @@ class AppointmentScheduler
             $appointment->update(['status' => AppointmentStatus::Cancelled]);
             $appointment->items()->update(['status' => ServiceStatus::Cancelled]);
 
-            return $appointment->fresh();
+            // Recarrega com as relações necessárias
+            $appointment = $appointment->fresh(['items.service', 'client']);
+
+            Mail::to($appointment->client->email)->queue(new AppointmentCancelled($appointment));
+
+            return $appointment;
         });
     }
 
@@ -289,6 +305,9 @@ class AppointmentScheduler
             ]);
 
             ActivityLog::record('appointment.confirmed', $appointment, $by);
+
+            $appointment->refresh()->loadMissing(['items.service', 'client']);
+            Mail::to($appointment->client->email)->queue(new AppointmentConfirmed($appointment));
         }
 
         return $appointment->fresh(['items.service', 'client', 'confirmedBy']);
@@ -297,26 +316,33 @@ class AppointmentScheduler
     public function updateItemStatus(AppointmentService $item, ServiceStatus $newStatus, User $by): AppointmentService
     {
         $current = $item->status;
-
         $allowed = match ($current) {
-            ServiceStatus::Pending => [ServiceStatus::InProgress, ServiceStatus::Cancelled],
+            ServiceStatus::Pending    => [ServiceStatus::InProgress, ServiceStatus::Cancelled],
             ServiceStatus::InProgress => [ServiceStatus::Completed, ServiceStatus::Cancelled],
-            ServiceStatus::Completed => [ServiceStatus::Pending],
-            ServiceStatus::Cancelled => [ServiceStatus::Pending],
+            ServiceStatus::Completed  => [ServiceStatus::Pending],
+            ServiceStatus::Cancelled  => [ServiceStatus::Pending],
         };
 
         if (! in_array($newStatus, $allowed, true)) {
-            throw new \InvalidArgumentException(
-                "Transição inválida: {$current->label()} → {$newStatus->label()}."
-            );
+            throw new \InvalidArgumentException("Transição inválida.");
         }
 
         $item->update(['status' => $newStatus]);
-        $item->appointment->refreshStatusFromItems();
+        $appointment = $item->appointment;
+        $statusBefore = $appointment->status->value;
+
+        $appointment->refreshStatusFromItems();
+        $appointment->refresh();
+
+        // Se acabou de ser cancelado, dispara o e-mail
+        if ($statusBefore !== $appointment->status->value && $appointment->status === AppointmentStatus::Cancelled) {
+            $appointment->loadMissing(['items.service', 'client']);
+            Mail::to($appointment->client->email)->queue(new AppointmentCancelled($appointment));
+        }
 
         ActivityLog::record('appointment.item.status_changed', $item, $by, [
             'from' => $current->value,
-            'to' => $newStatus->value,
+            'to'   => $newStatus->value,
         ]);
 
         return $item->fresh();
