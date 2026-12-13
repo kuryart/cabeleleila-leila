@@ -1,0 +1,5 @@
+{
+  "folder": "planning/daily",
+  "format": "YYYY/MM-MMM/YYYY-MM-DD-ddd",
+  "template": "templates/daily"
+}

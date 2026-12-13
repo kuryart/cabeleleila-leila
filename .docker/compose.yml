@@ -1,9 +1,29 @@
+# Para manter a simplicidade, não foram incluídos volumes ou redes no arquivo.
 name: cabeleleila-leila
 
 services:
+    # Para verificar os e-mails em ambiente dev
     mailpit:
         container_name: cabeleleila_leila_mailpit
-        image: 'axllent/mailpit:latest'
+        image: "axllent/mailpit:latest"
         ports:
-            - '1025:1025'
-            - '8025:8025'
+            - "1025:1025"
+            - "8025:8025"
+
+    # Isso é apenas um exemplo, não está configurado para produção
+    mysql:
+        container_name: cabeleleila_leila_mysql
+        image: mysql
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: example
+
+    # Isso é apenas um exemplo, não está configurado para produção
+    postgresql:
+        container_name: cabeleleila_leila_postgresql
+        image: postgres
+        restart: always
+        # set shared memory limit when using docker compose
+        shm_size: 128mb
+        environment:
+            POSTGRES_PASSWORD: example

@@ -1,0 +1,210 @@
+{
+  "biggerIcons": "mobile",
+  "clickableIcons": "desktop",
+  "showAllFileIcons": false,
+  "showAllFolderIcons": false,
+  "minimalFolderIcons": false,
+  "showMarkdownTabIcons": true,
+  "showTitleIcons": true,
+  "showTagPillIcons": false,
+  "showMenuActions": true,
+  "showSuggestionIcons": false,
+  "showQuickSwitcherIcons": true,
+  "showMoveFileIcons": true,
+  "showItemName": "desktop",
+  "biggerSearchResults": "mobile",
+  "maxSearchResults": 50,
+  "colorPicker1": "list",
+  "colorPicker2": "rgb",
+  "uncolorHover": false,
+  "uncolorDrag": false,
+  "uncolorSelect": false,
+  "uncolorQuick": false,
+  "maxBackups": 2,
+  "dialogState": {
+    "iconMode": false,
+    "emojiMode": true,
+    "rulePage": "file"
+  },
+  "appIcons": {},
+  "tabIcons": {},
+  "fileIcons": {
+    "assets": {
+      "icon": "🖼️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "conhecimento": {
+      "icon": "📚",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "contatos": {
+      "icon": "🙎"
+    },
+    "entrada": {
+      "icon": "📬",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "estudos": {
+      "icon": "✏️",
+      "unsynced": [
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "leituras": {
+      "icon": "📖",
+      "unsynced": [
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "outros": {
+      "icon": "◻️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "outros/receitas": {
+      "icon": "🧑‍🍳",
+      "unsynced": [
+        "a81e41c3067207d8",
+        "/storage/emulated/0/shared/vaults/core",
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "projetos": {
+      "icon": "🏗️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "projetos/Música": {
+      "icon": "🎹",
+      "unsynced": [
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "projetos/dev": {
+      "icon": "🖥️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "projetos/game": {
+      "icon": "🎮",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "projetos/literatura": {
+      "icon": "✏️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "projetos/musica": {
+      "icon": "🎹",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "projetos/pessoal": {
+      "icon": "👤",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    },
+    "projetos/pessoal/saude-mental": {
+      "icon": "🫂",
+      "unsynced": [
+        "a81e41c3067207d8",
+        "/storage/emulated/0/shared/vaults/core",
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac",
+        "/storage/emulated/0/shared/brain",
+        "d1e9cc03950ec2ef",
+        "9154685ebbdc9a9f",
+        "/storage/emulated/0/shared/vaults/brain"
+      ]
+    }
+  },
+  "bookmarkIcons": {},
+  "tagIcons": {
+    "conhecimento": {
+      "icon": "📚"
+    },
+    "estudo": {
+      "icon": "✏️"
+    }
+  },
+  "propertyIcons": {},
+  "ribbonIcons": {},
+  "fileRules": [],
+  "folderRules": [],
+  "rememberDeletedItems": false
+}

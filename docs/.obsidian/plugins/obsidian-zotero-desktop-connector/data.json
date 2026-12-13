@@ -1,0 +1,29 @@
+{
+  "database": "Zotero",
+  "noteImportFolder": "outros/leituras/zotero_import",
+  "pdfExportImageDPI": 120,
+  "pdfExportImageFormat": "jpg",
+  "pdfExportImageQuality": 90,
+  "citeFormats": [
+    {
+      "name": "Formatted Citation",
+      "format": "biblatex",
+      "command": "autocite"
+    }
+  ],
+  "exportFormats": [
+    {
+      "name": "Notas de Leitura",
+      "outputPathTemplate": "{{citekey}}.md",
+      "imageOutputPathTemplate": "{{citekey}}/",
+      "imageBaseNameTemplate": "image",
+      "templatePath": "outros/templates/citacao.md"
+    }
+  ],
+  "citeSuggestTemplate": "[[{{citekey}}]]",
+  "openNoteAfterImport": false,
+  "whichNotesToOpenAfterImport": "first-imported-note",
+  "pdfExportImageTesseractPath": "/usr/bin/tesseract",
+  "pdfExportImageOCRLang": "por+eng",
+  "pdfExportImageOCR": true
+}

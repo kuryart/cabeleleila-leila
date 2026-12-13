@@ -1,0 +1,164 @@
+{
+  "biggerIcons": "mobile",
+  "clickableIcons": "desktop",
+  "showAllFileIcons": false,
+  "showAllFolderIcons": false,
+  "minimalFolderIcons": false,
+  "showItemName": "desktop",
+  "biggerSearchResults": "mobile",
+  "maxSearchResults": 50,
+  "colorPicker1": "list",
+  "colorPicker2": "rgb",
+  "uncolorHover": false,
+  "uncolorDrag": false,
+  "uncolorSelect": false,
+  "uncolorQuick": false,
+  "rememberDeletedItems": false,
+  "dialogState": {
+    "iconMode": false,
+    "emojiMode": true,
+    "rulePage": "file"
+  },
+  "appIcons": {},
+  "tabIcons": {},
+  "fileIcons": {
+    "assets": {
+      "icon": "🖼️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "conhecimento": {
+      "icon": "📚",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "diario": {
+      "icon": "📅",
+      "unsynced": [
+        "26fed7dc7682af6b",
+        "a81e41c3067207d8",
+        "/storage/emulated/0/shared/vaults/core",
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "entrada": {
+      "icon": "📬",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "outros": {
+      "icon": "◻️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "outros/contatos": {
+      "icon": "🧑‍🧒",
+      "unsynced": [
+        "a81e41c3067207d8",
+        "/storage/emulated/0/shared/vaults/core",
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "outros/receitas": {
+      "icon": "🧑‍🍳",
+      "unsynced": [
+        "a81e41c3067207d8",
+        "/storage/emulated/0/shared/vaults/core",
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "outros/scripts": {
+      "icon": "🖥️",
+      "unsynced": [
+        "e37b2a011d0645ac"
+      ]
+    },
+    "outros/templates": {
+      "icon": "🗒️",
+      "unsynced": [
+        "a81e41c3067207d8",
+        "/storage/emulated/0/shared/vaults/core",
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "outros/viagens": {
+      "icon": "✈️",
+      "unsynced": [
+        "26fed7dc7682af6b",
+        "a81e41c3067207d8",
+        "/storage/emulated/0/shared/vaults/core",
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "projetos": {
+      "icon": "🏗️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "projetos/dev": {
+      "icon": "🖥️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "projetos/game": {
+      "icon": "🎮",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "projetos/literatura": {
+      "icon": "✏️",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "projetos/musica": {
+      "icon": "🎹",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "projetos/pessoal": {
+      "icon": "👤",
+      "unsynced": [
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    },
+    "projetos/pessoal/saude-mental": {
+      "icon": "🫂",
+      "unsynced": [
+        "a81e41c3067207d8",
+        "/storage/emulated/0/shared/vaults/core",
+        "b814c21bbb2c57f9",
+        "e37b2a011d0645ac"
+      ]
+    }
+  },
+  "bookmarkIcons": {},
+  "tagIcons": {},
+  "propertyIcons": {},
+  "ribbonIcons": {},
+  "fileRules": [],
+  "folderRules": []
+}

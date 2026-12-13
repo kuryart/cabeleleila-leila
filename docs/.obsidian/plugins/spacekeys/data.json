@@ -1,0 +1,17 @@
+{
+  "keymapFile": {
+    "path": "spacekeys.yml",
+    "format": "auto",
+    "extend": false
+  },
+  "modal": {
+    "delay": 150,
+    "execDelay": 100,
+    "showInvalid": true,
+    "backspaceReverts": true,
+    "backspaceCloses": true,
+    "trimDescriptions": true,
+    "dimBackground": true
+  },
+  "pluginVersion": "0.3.1"
+}

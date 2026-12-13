@@ -1,0 +1,10 @@
+{
+  "showInlineTitle": false,
+  "newFileLocation": "current",
+  "promptDelete": false,
+  "trashOption": "local",
+  "alwaysUpdateLinks": true,
+  "openBehavior": "file:Home",
+  "vimMode": true,
+  "livePreview": true
+}

@@ -1,0 +1,11 @@
+{
+  "accentColor": "",
+  "cssTheme": "",
+  "enabledCssSnippets": [
+    "note-title",
+    "embed-notes",
+    "noctalia"
+  ],
+  "theme": "obsidian",
+  "showRibbon": true
+}
