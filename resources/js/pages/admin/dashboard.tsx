@@ -1,6 +1,6 @@
-import { Head, Link, router } from "@inertiajs/react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Head, router } from '@inertiajs/react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import {
     LineChart,
     Line,
@@ -9,14 +9,14 @@ import {
     CartesianGrid,
     Tooltip,
     ResponsiveContainer,
-} from "recharts";
-import { index as adminDashboard } from "@/actions/App/Http/Controllers/Admin/DashboardController";
+} from 'recharts';
+import { index as adminDashboard } from '@/actions/App/Http/Controllers/Admin/DashboardController';
 import type {
     DashboardSummary,
     DailyMetric,
     TopService,
-} from "@/types/dashboard";
-import { useEffect, useState } from "react";
+} from '@/types/dashboard';
+import { useEffect, useState } from 'react';
 
 type Props = {
     weekLabel: string;
@@ -27,7 +27,7 @@ type Props = {
 };
 
 const formatMoney = (cents: number) =>
-    `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
+    `R$ ${(cents / 100).toFixed(2).replace('.', ',')}`;
 
 export default function AdminDashboard({
     weekLabel,
@@ -54,7 +54,7 @@ export default function AdminDashboard({
         <div className="mr-5 ml-5">
             <Head title="Dashboard Gerencial" />
 
-            <div className="flex items-center justify-between mb-6">
+            <div className="mb-6 flex items-center justify-between">
                 <h1 className="text-2xl font-semibold">Desempenho Semanal</h1>
                 <div className="flex items-center gap-2">
                     <Button
@@ -64,7 +64,7 @@ export default function AdminDashboard({
                     >
                         &larr; Anterior
                     </Button>
-                    <span className="text-sm font-medium px-4">
+                    <span className="px-4 text-sm font-medium">
                         {weekLabel}
                     </span>
                     <Button
@@ -77,7 +77,7 @@ export default function AdminDashboard({
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="pb-2">
                         <CardTitle className="text-sm text-muted-foreground">
@@ -128,7 +128,7 @@ export default function AdminDashboard({
                 </Card>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <Card className="lg:col-span-2">
                     <CardHeader>
                         <CardTitle>Agendamentos por dia</CardTitle>
@@ -160,12 +160,14 @@ export default function AdminDashboard({
                                         allowDecimals={false}
                                     />
                                     <Tooltip
-                                        formatter={(value: number) => [
-                                            value,
-                                            "Agendamentos",
+                                        formatter={(value) => [
+                                            value ?? 0,
+                                            'Agendamentos',
                                         ]}
                                         labelFormatter={(label) =>
-                                            `Dia: ${label}`
+                                            typeof label === 'string'
+                                                ? `Dia: ${label}`
+                                                : ''
                                         }
                                     />
                                     <Line
@@ -203,7 +205,7 @@ export default function AdminDashboard({
                                         className="flex items-center justify-between"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-muted text-xs font-medium">
+                                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-xs font-medium">
                                                 {i + 1}
                                             </span>
                                             <div>

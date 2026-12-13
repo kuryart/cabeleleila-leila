@@ -1,12 +1,12 @@
-import { Head, useForm } from "@inertiajs/react";
-import { useEffect, useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar } from "@/components/ui/calendar";
-import { Checkbox } from "@/components/ui/checkbox";
-import { store as appointmentsStore } from "@/actions/App/Http/Controllers/Client/AppointmentController";
-import type { Service } from "@/types/service";
-import type { Slot } from "@/types/appointment";
+import { Head, useForm } from '@inertiajs/react';
+import { useEffect, useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Calendar } from '@/components/ui/calendar';
+import { Checkbox } from '@/components/ui/checkbox';
+import { store as appointmentsStore } from '@/actions/App/Http/Controllers/Client/AppointmentController';
+import type { Service } from '@/types/service';
+import type { Slot } from '@/types/appointment';
 
 type Client = { id: number; name: string };
 
@@ -21,8 +21,8 @@ type Props = {
 
 const toYmd = (d: Date) => {
     const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
 };
 
@@ -51,30 +51,33 @@ export default function CreateAppointment({
 
     // 💡 client_id incluído no formulário desde o início
     const { data, setData, post, processing, errors } = useForm({
-        date: "",
-        time: "",
+        date: '',
+        time: '',
         service_ids: [] as number[],
-        client_id: "" as string,
+        client_id: '' as string,
     });
 
     useEffect(() => {
         if (!date) {
             setSlots([]);
             setTime(null);
-            setData("date", "");
-            setData("time", "");
+            setData('date', '');
+            setData('time', '');
             return;
         }
 
-        setData("date", toYmd(date));
+        setData('date', toYmd(date));
         setTime(null);
-        setData("time", "");
+        setData('time', '');
         setLoadingSlots(true);
 
         fetch(`${slotsEndpoint}?date=${toYmd(date)}`)
             .then((r) => r.json())
             .then((payload: { slots: Slot[] }) => {
                 setSlots(payload.slots.filter((s) => s.available));
+            })
+            .catch((error) => {
+                console.error('Falha ao carregar horários:', error);
             })
             .finally(() => setLoadingSlots(false));
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,7 +122,7 @@ export default function CreateAppointment({
 
     const handleTime = (t: string) => {
         setTime(t);
-        setData("time", t);
+        setData('time', t);
     };
 
     const toggleService = (id: number) => {
@@ -127,7 +130,7 @@ export default function CreateAppointment({
             ? serviceIds.filter((sid) => sid !== id)
             : [...serviceIds, id];
         setServiceIds(next);
-        setData("service_ids", next);
+        setData('service_ids', next);
     };
 
     const submit = (e: React.FormEvent) => {
@@ -161,14 +164,14 @@ export default function CreateAppointment({
         (is_admin && !data.client_id);
 
     return (
-        <div className="ml-5 mr-5">
+        <div className="mr-5 ml-5">
             <Head title="Novo agendamento" />
 
-            <h1 className="text-2xl font-semibold mb-6">Novo agendamento</h1>
+            <h1 className="mb-6 text-2xl font-semibold">Novo agendamento</h1>
 
             <form
                 onSubmit={submit}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+                className="grid grid-cols-1 gap-6 lg:grid-cols-2"
             >
                 {/* 💡 Card do cliente separado, no topo do grid */}
                 {is_admin && (
@@ -180,7 +183,7 @@ export default function CreateAppointment({
                             <select
                                 value={data.client_id}
                                 onChange={(e) =>
-                                    setData("client_id", e.target.value)
+                                    setData('client_id', e.target.value)
                                 }
                                 className="w-full rounded-md border px-3 py-2"
                             >
@@ -192,7 +195,7 @@ export default function CreateAppointment({
                                 ))}
                             </select>
                             {errors.client_id && (
-                                <p className="text-sm text-red-600 mt-2">
+                                <p className="mt-2 text-sm text-red-600">
                                     {errors.client_id}
                                 </p>
                             )}
@@ -213,7 +216,7 @@ export default function CreateAppointment({
                             className="rounded-md border"
                         />
                         {errors.date && (
-                            <p className="text-sm text-red-600 mt-2">
+                            <p className="mt-2 text-sm text-red-600">
                                 {errors.date}
                             </p>
                         )}
@@ -221,10 +224,10 @@ export default function CreateAppointment({
                 </Card>
 
                 {suggestion && (
-                    <div className="lg:col-span-2 rounded-lg border border-yellow-300 bg-yellow-50 p-4 text-sm text-yellow-900">
+                    <div className="rounded-lg border border-yellow-300 bg-yellow-50 p-4 text-sm text-yellow-900 lg:col-span-2">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <span>
-                                Você já tem agendamento nesta semana em{" "}
+                                Você já tem agendamento nesta semana em{' '}
                                 <strong>{suggestion.label}</strong>. Quer juntar
                                 os serviços nessa data?
                             </span>
@@ -234,7 +237,7 @@ export default function CreateAppointment({
                                 size="sm"
                                 onClick={() => {
                                     setDate(
-                                        new Date(suggestion.date + "T12:00:00"),
+                                        new Date(suggestion.date + 'T12:00:00'),
                                     );
                                     setSuggestion(null);
                                 }}
@@ -273,8 +276,8 @@ export default function CreateAppointment({
                                         type="button"
                                         variant={
                                             time === slot.time
-                                                ? "default"
-                                                : "outline"
+                                                ? 'default'
+                                                : 'outline'
                                         }
                                         onClick={() => handleTime(slot.time)}
                                     >
@@ -284,7 +287,7 @@ export default function CreateAppointment({
                             </div>
                         )}
                         {errors.time && (
-                            <p className="text-sm text-red-600 mt-2">
+                            <p className="mt-2 text-sm text-red-600">
                                 {errors.time}
                             </p>
                         )}
@@ -295,11 +298,11 @@ export default function CreateAppointment({
                     <CardHeader>
                         <CardTitle>3. Escolha os serviços</CardTitle>
                     </CardHeader>
-                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <CardContent className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         {services.map((s) => (
                             <label
                                 key={s.id}
-                                className="flex items-center gap-3 rounded border p-3 cursor-pointer hover:bg-muted"
+                                className="flex cursor-pointer items-center gap-3 rounded border p-3 hover:bg-muted"
                             >
                                 <Checkbox
                                     checked={serviceIds.includes(s.id)}
@@ -309,8 +312,8 @@ export default function CreateAppointment({
                                     <span className="font-medium">
                                         {s.name}
                                     </span>
-                                    <span className="text-muted-foreground text-sm ml-2">
-                                        {s.duration_minutes}min ·{" "}
+                                    <span className="ml-2 text-sm text-muted-foreground">
+                                        {s.duration_minutes}min ·{' '}
                                         {s.price_formatted}
                                     </span>
                                 </span>
@@ -332,7 +335,7 @@ export default function CreateAppointment({
                         <CardContent className="space-y-1 text-sm">
                             {is_admin && data.client_id && (
                                 <p>
-                                    <strong>Cliente:</strong>{" "}
+                                    <strong>Cliente:</strong>{' '}
                                     {
                                         clients.find(
                                             (c) =>
@@ -344,31 +347,31 @@ export default function CreateAppointment({
                             )}
                             {date && time && (
                                 <p>
-                                    <strong>Quando:</strong>{" "}
-                                    {date.toLocaleDateString("pt-BR")} às {time}
+                                    <strong>Quando:</strong>{' '}
+                                    {date.toLocaleDateString('pt-BR')} às {time}
                                 </p>
                             )}
                             <p>
-                                <strong>Serviços:</strong>{" "}
-                                {selectedServices.map((s) => s.name).join(", ")}
+                                <strong>Serviços:</strong>{' '}
+                                {selectedServices.map((s) => s.name).join(', ')}
                             </p>
                             <p>
-                                <strong>Duração total:</strong> {totalDuration}{" "}
+                                <strong>Duração total:</strong> {totalDuration}{' '}
                                 minutos
                             </p>
                             <p>
-                                <strong>Total:</strong> R${" "}
+                                <strong>Total:</strong> R${' '}
                                 {(totalCents / 100)
                                     .toFixed(2)
-                                    .replace(".", ",")}
+                                    .replace('.', ',')}
                             </p>
                         </CardContent>
                     </Card>
                 )}
 
-                <div className="lg:col-span-2 flex justify-end">
+                <div className="flex justify-end lg:col-span-2">
                     <Button type="submit" disabled={isSubmitDisabled}>
-                        {processing ? "Salvando…" : "Confirmar agendamento"}
+                        {processing ? 'Salvando…' : 'Confirmar agendamento'}
                     </Button>
                 </div>
             </form>

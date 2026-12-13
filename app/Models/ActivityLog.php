@@ -15,29 +15,38 @@ class ActivityLog extends Model
     protected function casts(): array
     {
         return [
-            'meta'       => 'array',
+            'meta' => 'array',
             'created_at' => 'datetime',
         ];
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return MorphTo<Model, $this>
+     */
     public function subject(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * @param  array<string, mixed>  $meta
+     */
     public static function record(string $action, Model $subject, ?User $by = null, array $meta = []): self
     {
         return self::create([
-            'user_id'      => $by?->id,
+            'user_id' => $by?->id,
             'subject_type' => $subject->getMorphClass(),
-            'subject_id'   => $subject->getKey(),
-            'action'       => $action,
-            'meta'         => $meta ?: null,
+            'subject_id' => $subject->getKey(),
+            'action' => $action,
+            'meta' => $meta ?: null,
         ]);
     }
 }

@@ -1,13 +1,12 @@
-import { useState } from "react";
-import AppLayout from "@/layouts/app-layout";
-import type { Service, Paginated } from "@/types/service";
-import { Head, Link, router } from "@inertiajs/react";
+import { useState } from 'react';
+import type { Service, Paginated } from '@/types/service';
+import { Head, Link, router } from '@inertiajs/react';
 import {
     index as servicesIndex,
     create as servicesCreate,
     edit as servicesEdit,
     toggleActive as servicesToggle,
-} from "@/actions/App/Http/Controllers/Admin/ServiceController";
+} from '@/actions/App/Http/Controllers/Admin/ServiceController';
 
 type Props = {
     services: Paginated<Service>;
@@ -16,7 +15,7 @@ type Props = {
 
 export default function ServicesIndex({ services, filters }: Props) {
     const [q, setQ] = useState(filters.q);
-    const [active, setActive] = useState(filters.active ?? "");
+    const [active, setActive] = useState(filters.active ?? '');
 
     const applyFilters = () => {
         router.get(
@@ -34,8 +33,8 @@ export default function ServicesIndex({ services, filters }: Props) {
         <>
             <Head title="Serviços" />
 
-            <div className="flex items-center justify-between mb-6">
-                <h1 className="text-2xl font-semibold ml-2">Serviços</h1>
+            <div className="mb-6 flex items-center justify-between">
+                <h1 className="ml-2 text-2xl font-semibold">Serviços</h1>
                 <Link
                     href={servicesCreate()}
                     className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:opacity-90"
@@ -44,12 +43,12 @@ export default function ServicesIndex({ services, filters }: Props) {
                 </Link>
             </div>
 
-            <div className="flex gap-2 mb-4">
+            <div className="mb-4 flex gap-2">
                 <input
                     type="text"
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && applyFilters()}
+                    onKeyDown={(e) => e.key === 'Enter' && applyFilters()}
                     placeholder="Buscar por nome…"
                     className="w-64 rounded-md border px-3 py-2"
                 />
@@ -105,9 +104,9 @@ export default function ServicesIndex({ services, filters }: Props) {
                                 </td>
                                 <td className="px-4 py-3">
                                     <span
-                                        className={`rounded-full px-2 py-1 text-xs ${s.active ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600"}`}
+                                        className={`rounded-full px-2 py-1 text-xs ${s.active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}
                                     >
-                                        {s.active ? "Ativo" : "Inativo"}
+                                        {s.active ? 'Ativo' : 'Inativo'}
                                     </span>
                                 </td>
                                 <td className="px-4 py-3 text-right">
@@ -121,7 +120,7 @@ export default function ServicesIndex({ services, filters }: Props) {
                                         onClick={() => toggle(s.id)}
                                         className="text-primary hover:underline"
                                     >
-                                        {s.active ? "Desativar" : "Ativar"}
+                                        {s.active ? 'Desativar' : 'Ativar'}
                                     </button>
                                 </td>
                             </tr>
@@ -138,13 +137,13 @@ export default function ServicesIndex({ services, filters }: Props) {
 function Pagination({ pagination }: { pagination: Paginated<unknown> }) {
     if (pagination.last_page <= 1) return null;
     return (
-        <div className="flex gap-2 mt-4">
+        <div className="mt-4 flex gap-2">
             {pagination.links.map((link, i) => (
                 <Link
                     key={i}
-                    href={link.url ?? "#"}
+                    href={link.url ?? '#'}
                     preserveState
-                    className={`rounded border px-3 py-1 text-sm ${link.active ? "bg-primary text-primary-foreground" : "hover:bg-muted"} ${!link.url ? "opacity-50 pointer-events-none" : ""}`}
+                    className={`rounded border px-3 py-1 text-sm ${link.active ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'} ${!link.url ? 'pointer-events-none opacity-50' : ''}`}
                     dangerouslySetInnerHTML={{ __html: link.label }}
                 />
             ))}

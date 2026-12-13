@@ -1,7 +1,14 @@
 export type AppointmentStatus =
-    "pending" | "confirmed" | "completed" | "cancelled" | "no_show";
+    | 'pending'
+    | 'confirmed'
+    | 'completed'
+    | 'cancelled'
+    | 'no_show';
 export type ServiceStatus =
-    "pending" | "in_progress" | "completed" | "cancelled";
+    | 'pending'
+    | 'in_progress'
+    | 'completed'
+    | 'cancelled';
 
 export type AppointmentItem = {
     id: number;
@@ -38,7 +45,7 @@ export type Appointment = {
 export type AppointmentFilters = {
     from: string;
     to: string;
-    status: "" | AppointmentStatus;
+    status: '' | AppointmentStatus;
     client: string;
 };
 

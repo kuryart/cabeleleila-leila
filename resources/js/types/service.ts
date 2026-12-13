@@ -1,4 +1,4 @@
-export type { Paginated } from "./pagination";
+export type { Paginated } from './pagination';
 
 export type Service = {
     id: number;

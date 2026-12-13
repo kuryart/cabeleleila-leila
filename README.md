@@ -96,6 +96,7 @@ php artisan test
 - O Laravel é um framework monolítico, mas é possível utilizá-lo apenas como backend, separando o frontend em outro endereço. Isso gera problemas com o CSRF token por causa da política de CORS do Laravel para evitar ataques XSS, demandando trabalho para resolver. Para simplificar, a arquitetura escolhida foi a monolítica.
 - O padrão de arquitetura escolhido é o MVC, pois é a arquitetura utilizada pelo Laravel.
 - Em produção precisaríamos de uma forma de manter o worker do Laravel rodando para enviar e-mails. As opções incluem Supervisor, serviços do systemd, um cron job verificando se o worker está rodando, etc.
+- O código foi formatado automaticamente usando o `pint` (PHP) e o `npx vp check --fix`.
 
 ## Bugs conhecidos
 

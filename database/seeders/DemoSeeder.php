@@ -3,9 +3,12 @@
 namespace Database\Seeders;
 
 use App\Enums\AppointmentStatus;
+use App\Enums\ServiceStatus;
+use App\Enums\UserRole;
 use App\Models\Appointment;
 use App\Models\Service;
 use App\Models\User;
+use App\Services\AppointmentScheduler;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Hash;
@@ -20,7 +23,7 @@ class DemoSeeder extends Seeder
             [
                 'name' => 'Leila',
                 'password' => Hash::make('password'),
-                'role' => \App\Enums\UserRole::Admin,
+                'role' => UserRole::Admin,
                 'email_verified_at' => now(),
             ]
         );
@@ -37,7 +40,7 @@ class DemoSeeder extends Seeder
             [
                 'name' => $c['name'],
                 'password' => Hash::make('password'),
-                'role' => \App\Enums\UserRole::Client,
+                'role' => UserRole::Client,
                 'email_verified_at' => now(),
             ]
         ));
@@ -59,7 +62,7 @@ class DemoSeeder extends Seeder
 
         // Agendamentos da semana atual + próximas
         $allServices = Service::all();
-        $scheduler = app(\App\Services\AppointmentScheduler::class);
+        $scheduler = app(AppointmentScheduler::class);
         $startOfWeek = Date::now()->startOfWeek()->setTime(9, 0);
 
         foreach ($clients as $i => $client) {
@@ -78,7 +81,7 @@ class DemoSeeder extends Seeder
 
             $appointment->items()->create([
                 'service_id' => $service->id,
-                'status' => \App\Enums\ServiceStatus::Pending,
+                'status' => ServiceStatus::Pending,
                 'price_cents_at_booking' => $service->price_cents,
                 'duration_minutes_at_booking' => $service->duration_minutes,
             ]);

@@ -1,4 +1,4 @@
-export type UserRole = "admin" | "client";
+export type UserRole = 'admin' | 'client';
 
 export type AuthUser = {
     id: number;
@@ -10,5 +10,5 @@ export type AuthUser = {
 };
 
 export function isAdmin(user: AuthUser | null | undefined): boolean {
-    return user?.role === "admin";
+    return user?.role === 'admin';
 }

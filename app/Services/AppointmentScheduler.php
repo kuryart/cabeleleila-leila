@@ -21,6 +21,9 @@ use Illuminate\Support\Facades\Mail;
 
 class AppointmentScheduler
 {
+    /**
+     * @param  array<int, int>  $serviceIds
+     */
     public function create(
         User $client,
         array $serviceIds,
@@ -62,6 +65,9 @@ class AppointmentScheduler
         return $appointment->fresh(['items.service', 'client']);
     }
 
+    /**
+     * @param  array<int, int>  $serviceIds
+     */
     public function createSafely(
         User $client,
         array $serviceIds,
@@ -110,6 +116,9 @@ class AppointmentScheduler
         return ! $appointment->status->isFinal();
     }
 
+    /**
+     * @param  array<int, int>|null  $newServiceIds
+     */
     public function reschedule(
         Appointment $appointment,
         CarbonInterface $newDate,
@@ -174,6 +183,9 @@ class AppointmentScheduler
         });
     }
 
+    /**
+     * @return array<int, array{time: string, available: bool}>
+     */
     public function availableSlots(CarbonInterface $date): array
     {
         $hours = config('salon.business_hours');
@@ -216,6 +228,9 @@ class AppointmentScheduler
         return $slots;
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function availableDates(int $daysAhead = 60): array
     {
         $dates = [];
@@ -250,7 +265,7 @@ class AppointmentScheduler
             throw new SlotUnavailableException(
                 $isAdmin
                     ? 'Este agendamento já foi finalizado e não pode ser cancelado.'
-                    : 'Cancelamentos só podem ser feitos até ' . config('salon.client_change_window_days', 2) . ' dias antes. Ligue para o salão.'
+                    : 'Cancelamentos só podem ser feitos até '.config('salon.client_change_window_days', 2).' dias antes. Ligue para o salão.'
             );
         }
 
@@ -317,17 +332,18 @@ class AppointmentScheduler
     {
         $current = $item->status;
         $allowed = match ($current) {
-            ServiceStatus::Pending    => [ServiceStatus::InProgress, ServiceStatus::Cancelled],
+            ServiceStatus::Pending => [ServiceStatus::InProgress, ServiceStatus::Cancelled],
             ServiceStatus::InProgress => [ServiceStatus::Completed, ServiceStatus::Cancelled],
-            ServiceStatus::Completed  => [ServiceStatus::Pending],
-            ServiceStatus::Cancelled  => [ServiceStatus::Pending],
+            ServiceStatus::Completed => [ServiceStatus::Pending],
+            ServiceStatus::Cancelled => [ServiceStatus::Pending],
         };
 
         if (! in_array($newStatus, $allowed, true)) {
-            throw new \InvalidArgumentException("Transição inválida.");
+            throw new \InvalidArgumentException('Transição inválida.');
         }
 
         $item->update(['status' => $newStatus]);
+        /** @var Appointment $appointment */
         $appointment = $item->appointment;
         $statusBefore = $appointment->status->value;
 
@@ -342,7 +358,7 @@ class AppointmentScheduler
 
         ActivityLog::record('appointment.item.status_changed', $item, $by, [
             'from' => $current->value,
-            'to'   => $newStatus->value,
+            'to' => $newStatus->value,
         ]);
 
         return $item->fresh();

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\AppointmentStatus;
 use App\Enums\ServiceStatus;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -38,21 +39,33 @@ class Appointment extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function client(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by_user_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function confirmedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'confirmed_by_user_id');
     }
 
+    /**
+     * @return HasMany<AppointmentService, $this>
+     */
     public function items(): HasMany
     {
         return $this->hasMany(AppointmentService::class);
@@ -63,9 +76,15 @@ class Appointment extends Model
         return $this->scheduled_at->copy()->addMinutes($this->total_duration_minutes);
     }
 
+    /**
+     * @param  Builder<Appointment>  $query
+     * @return Builder<Appointment>
+     */
     public function scopeOverlapping(Builder $query, CarbonInterface $start, CarbonInterface $end): Builder
     {
-        $driver = $query->getConnection()->getDriverName();
+        /** @var Connection $connection */
+        $connection = $query->getConnection();
+        $driver = $connection->getDriverName();
 
         $endExpr = match ($driver) {
             'sqlite' => "datetime(scheduled_at, '+' || total_duration_minutes || ' minutes')",
@@ -78,6 +97,10 @@ class Appointment extends Model
             ->whereRaw("{$endExpr} > ?", [$start->format('Y-m-d H:i:s')]);
     }
 
+    /**
+     * @param  Builder<Appointment>  $query
+     * @return Builder<Appointment>
+     */
     public function scopeActive(Builder $query): Builder
     {
         return $query->whereNotIn('status', [AppointmentStatus::Cancelled, AppointmentStatus::NoShow]);

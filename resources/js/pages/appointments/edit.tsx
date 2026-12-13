@@ -1,15 +1,15 @@
-import { Head, Link, useForm } from "@inertiajs/react";
-import { useEffect, useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar } from "@/components/ui/calendar";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Head, Link, useForm } from '@inertiajs/react';
+import { useEffect, useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Calendar } from '@/components/ui/calendar';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
     update as appointmentsUpdate,
     show as appointmentsShow,
-} from "@/actions/App/Http/Controllers/Client/AppointmentController";
-import type { Service } from "@/types/service";
-import type { Appointment, Slot } from "@/types/appointment";
+} from '@/actions/App/Http/Controllers/Client/AppointmentController';
+import type { Service } from '@/types/service';
+import type { Appointment, Slot } from '@/types/appointment';
 
 type Props = {
     appointment: Appointment;
@@ -20,8 +20,8 @@ type Props = {
 
 const toYmd = (d: Date) => {
     const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
 };
 
@@ -34,7 +34,7 @@ export default function EditAppointment({
     const initial = new Date(appointment.scheduled_at);
     const [date, setDate] = useState<Date | undefined>(initial);
     const [time, setTime] = useState<string | null>(
-        `${String(initial.getHours()).padStart(2, "0")}:${String(initial.getMinutes()).padStart(2, "0")}`,
+        `${String(initial.getHours()).padStart(2, '0')}:${String(initial.getMinutes()).padStart(2, '0')}`,
     );
     const [serviceIds, setServiceIds] = useState<number[]>(
         appointment.items
@@ -51,18 +51,21 @@ export default function EditAppointment({
 
     const { data, setData, put, processing, errors } = useForm({
         date: toYmd(initial),
-        time: `${String(initial.getHours()).padStart(2, "0")}:${String(initial.getMinutes()).padStart(2, "0")}`,
+        time: `${String(initial.getHours()).padStart(2, '0')}:${String(initial.getMinutes()).padStart(2, '0')}`,
         service_ids: serviceIds,
     });
 
     useEffect(() => {
         if (!date) return;
-        setData("date", toYmd(date));
+        setData('date', toYmd(date));
         setLoadingSlots(true);
         fetch(`${slotsEndpoint}?date=${toYmd(date)}`)
             .then((r) => r.json())
             .then((payload: { slots: Slot[] }) => {
                 setSlots(payload.slots.filter((s) => s.available));
+            })
+            .catch((error) => {
+                console.error('Falha ao carregar horários:', error);
             })
             .finally(() => setLoadingSlots(false));
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -70,7 +73,7 @@ export default function EditAppointment({
 
     const handleTime = (t: string) => {
         setTime(t);
-        setData("time", t);
+        setData('time', t);
     };
 
     const toggleService = (id: number) => {
@@ -78,7 +81,7 @@ export default function EditAppointment({
             ? serviceIds.filter((sid) => sid !== id)
             : [...serviceIds, id];
         setServiceIds(next);
-        setData("service_ids", next);
+        setData('service_ids', next);
     };
 
     const submit = (e: React.FormEvent) => {
@@ -98,7 +101,7 @@ export default function EditAppointment({
             <>
                 <Head title="Editar agendamento" />
                 <Card>
-                    <CardContent className="p-6 space-y-3">
+                    <CardContent className="space-y-3 p-6">
                         <p className="font-medium">
                             Alteração indisponível pelo site.
                         </p>
@@ -122,11 +125,11 @@ export default function EditAppointment({
         <div className="mr-5 ml-5">
             <Head title="Editar agendamento" />
 
-            <h1 className="text-2xl font-semibold mb-6">Editar agendamento</h1>
+            <h1 className="mb-6 text-2xl font-semibold">Editar agendamento</h1>
 
             <form
                 onSubmit={submit}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+                className="grid grid-cols-1 gap-6 lg:grid-cols-2"
             >
                 <Card>
                     <CardHeader>
@@ -163,8 +166,8 @@ export default function EditAppointment({
                                         type="button"
                                         variant={
                                             time === slot.time
-                                                ? "default"
-                                                : "outline"
+                                                ? 'default'
+                                                : 'outline'
                                         }
                                         onClick={() => handleTime(slot.time)}
                                     >
@@ -174,7 +177,7 @@ export default function EditAppointment({
                             </div>
                         )}
                         {errors.time && (
-                            <p className="text-sm text-red-600 mt-2">
+                            <p className="mt-2 text-sm text-red-600">
                                 {errors.time}
                             </p>
                         )}
@@ -185,11 +188,11 @@ export default function EditAppointment({
                     <CardHeader>
                         <CardTitle>Serviços</CardTitle>
                     </CardHeader>
-                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <CardContent className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         {services.map((s) => (
                             <label
                                 key={s.id}
-                                className="flex items-center gap-3 rounded border p-3 cursor-pointer hover:bg-muted"
+                                className="flex cursor-pointer items-center gap-3 rounded border p-3 hover:bg-muted"
                             >
                                 <Checkbox
                                     checked={serviceIds.includes(s.id)}
@@ -199,8 +202,8 @@ export default function EditAppointment({
                                     <span className="font-medium">
                                         {s.name}
                                     </span>
-                                    <span className="text-muted-foreground text-sm ml-2">
-                                        {s.duration_minutes}min ·{" "}
+                                    <span className="ml-2 text-sm text-muted-foreground">
+                                        {s.duration_minutes}min ·{' '}
                                         {s.price_formatted}
                                     </span>
                                 </span>
@@ -209,7 +212,7 @@ export default function EditAppointment({
                     </CardContent>
                 </Card>
 
-                <div className="lg:col-span-2 flex justify-between">
+                <div className="flex justify-between lg:col-span-2">
                     <Link href={appointmentsShow(appointment.id).url}>
                         <Button type="button" variant="ghost">
                             Cancelar
@@ -224,7 +227,7 @@ export default function EditAppointment({
                             serviceIds.length === 0
                         }
                     >
-                        {processing ? "Salvando…" : "Salvar alterações"}
+                        {processing ? 'Salvando…' : 'Salvar alterações'}
                     </Button>
                 </div>
             </form>

@@ -1,43 +1,42 @@
-import { Head, Link, router } from "@inertiajs/react";
-import AppLayout from "@/layouts/app-layout";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Head, Link, router } from '@inertiajs/react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     index as appointmentsIndex,
     edit as appointmentsEdit,
     cancel as appointmentsCancel,
-} from "@/actions/App/Http/Controllers/Client/AppointmentController";
+} from '@/actions/App/Http/Controllers/Client/AppointmentController';
 import {
     confirm as adminConfirm,
     updateItemStatus as adminUpdateItemStatus,
-} from "@/actions/App/Http/Controllers/Admin/AppointmentActionController";
+} from '@/actions/App/Http/Controllers/Admin/AppointmentActionController';
 import type {
     Appointment,
     AppointmentStatus,
     ServiceStatus,
-} from "@/types/appointment";
+} from '@/types/appointment';
 
 const statusColor: Record<AppointmentStatus, string> = {
-    pending: "bg-yellow-100 text-yellow-800",
-    confirmed: "bg-blue-100 text-blue-800",
-    completed: "bg-green-100 text-green-800",
-    cancelled: "bg-gray-100 text-gray-600",
-    no_show: "bg-red-100 text-red-800",
+    pending: 'bg-yellow-100 text-yellow-800',
+    confirmed: 'bg-blue-100 text-blue-800',
+    completed: 'bg-green-100 text-green-800',
+    cancelled: 'bg-gray-100 text-gray-600',
+    no_show: 'bg-red-100 text-red-800',
 };
 
 const itemStatusLabel: Record<ServiceStatus, string> = {
-    pending: "Pendente",
-    in_progress: "Em andamento",
-    completed: "Concluído",
-    cancelled: "Cancelado",
+    pending: 'Pendente',
+    in_progress: 'Em andamento',
+    completed: 'Concluído',
+    cancelled: 'Cancelado',
 };
 
 const nextStatuses: Record<ServiceStatus, ServiceStatus[]> = {
-    pending: ["in_progress", "cancelled"],
-    in_progress: ["completed", "cancelled"],
-    completed: ["pending"],
-    cancelled: ["pending"],
+    pending: ['in_progress', 'cancelled'],
+    in_progress: ['completed', 'cancelled'],
+    completed: ['pending'],
+    cancelled: ['pending'],
 };
 
 export default function ShowAppointment({
@@ -46,14 +45,14 @@ export default function ShowAppointment({
     appointment: Appointment;
 }) {
     const handleCancel = () => {
-        if (confirm("Cancelar este agendamento?")) {
+        if (confirm('Cancelar este agendamento?')) {
             router.delete(appointmentsCancel(appointment.id).url);
         }
     };
 
     const handleConfirm = () => {
         if (
-            confirm("Confirmar este agendamento? O cliente receberá um e-mail.")
+            confirm('Confirmar este agendamento? O cliente receberá um e-mail.')
         ) {
             router.post(adminConfirm(appointment.id).url);
         }
@@ -72,7 +71,7 @@ export default function ShowAppointment({
         <div className="mr-5 ml-5">
             <Head title="Agendamento" />
 
-            <div className="flex items-center justify-between mb-6">
+            <div className="mb-6 flex items-center justify-between">
                 <h1 className="text-2xl font-semibold">
                     Agendamento #{appointment.id}
                 </h1>
@@ -103,17 +102,17 @@ export default function ShowAppointment({
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div>
-                        <p className="text-sm font-medium mb-2">Serviços</p>
+                        <p className="mb-2 text-sm font-medium">Serviços</p>
                         <ul className="space-y-1">
                             {appointment.items.map((item) => (
                                 <li
                                     key={item.id}
-                                    className="flex flex-wrap items-center justify-between gap-2 text-sm border-b pb-1"
+                                    className="flex flex-wrap items-center justify-between gap-2 border-b pb-1 text-sm"
                                 >
                                     <span>
                                         {item.service_name}
-                                        <span className="text-muted-foreground ml-2">
-                                            ({item.duration_minutes}min ·{" "}
+                                        <span className="ml-2 text-muted-foreground">
+                                            ({item.duration_minutes}min ·{' '}
                                             {item.price_formatted})
                                         </span>
                                     </span>
@@ -165,14 +164,14 @@ export default function ShowAppointment({
                             Confirmado
                             {appointment.confirmed_by_name
                                 ? ` por ${appointment.confirmed_by_name}`
-                                : ""}{" "}
+                                : ''}{' '}
                             em {appointment.confirmed_at_label}.
                         </p>
                     )}
 
                     <div className="flex flex-wrap gap-2 pt-4">
                         {appointment.can_confirm &&
-                            appointment.status === "pending" && (
+                            appointment.status === 'pending' && (
                                 <Button onClick={handleConfirm}>
                                     Confirmar agendamento
                                 </Button>

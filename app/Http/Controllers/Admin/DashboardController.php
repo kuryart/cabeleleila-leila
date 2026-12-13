@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\AppointmentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
+use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Inertia\Inertia;
@@ -77,7 +78,7 @@ class DashboardController extends Controller
         ]);
     }
 
-    private function calculateAvailableMinutes($start, $end): int
+    private function calculateAvailableMinutes(CarbonInterface $start, CarbonInterface $end): int
     {
         $hours = config('salon.business_hours');
         $totalMinutes = 0;
@@ -91,7 +92,7 @@ class DashboardController extends Controller
                 [$open, $close] = $range;
                 $openTime = $current->copy()->setTimeFromTimeString($open);
                 $closeTime = $current->copy()->setTimeFromTimeString($close);
-                $totalMinutes += $openTime->diffInMinutes($closeTime);
+                $totalMinutes += (int) $openTime->diffInMinutes($closeTime);
             }
 
             $current = $current->addDay();
