@@ -43,10 +43,10 @@
 ## Fase 9
 
 - Dashboard para admin (opcional, pular se travar o desenvolvimento e não der tempo)
-  - serviços mais usados da semana
-  - receita total prevista para semana
-  - recita total recebida na semana
-  - dica: usar gráficos. As pessoas amam gráficos ❤️
+    - serviços mais usados da semana
+    - receita total prevista para semana
+    - recita total recebida na semana
+    - dica: usar gráficos. As pessoas amam gráficos ❤️
 
 ## Fase 10
 

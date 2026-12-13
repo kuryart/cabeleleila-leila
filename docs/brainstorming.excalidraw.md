@@ -1,15 +1,14 @@
 ---
-
 excalidraw-plugin: parsed
 tags: [excalidraw]
-
 ---
-==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== You can decompress Drawing data with the command palette: 'Decompress current Excalidraw file'. For more info check in plugin settings under 'Saving'
 
+==⚠ Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== You can decompress Drawing data with the command palette: 'Decompress current Excalidraw file'. For more info check in plugin settings under 'Saving'
 
 # Excalidraw Data
 
 ## Text Elements
+
 Serviços ^xS4zrKDt
 
 Agendamentos ^AX2pXYKQ
@@ -21,7 +20,9 @@ Admin ^5gPF0uSk
 Cliente ^KrMGbVQw
 
 %%
+
 ## Drawing
+
 ```compressed-json
 N4KAkARALgngDgUwgLgAQQQDwMYEMA2AlgCYBOuA7hADTgQBuCpAzoQPYB2KqATLZMzYBXUtiRoIACyhQ4zZAHoFAc0JRJQgEYA6bGwC2CgF7N6hbEcK4OCtptbErHALRY8RMpWdx8Q1TdIEfARcZgRmBShcZR5tHgBmbQBGAAYaOiCEfQQOKGZuAG1wMFAwMogSbghMAGUAFiNSAGkAESh0sshYRCqoLHb+csxuZ3iATjHteIA2eJ4ADiSeAFZB
 
@@ -71,4 +72,5 @@ EwFuddQBbg/g9wFJjjkQKg2AfTl8MXBrY3OAbqIpK3No2Y18PoIyPCKQEWN7FY4Y+hLY9rUwDg3g84k3
 
 XIzP+Q6Pt61DpNyMcDhMnS44g7gCqJLLBApk7hbhAA==
 ```
+
 %%
