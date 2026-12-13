@@ -84,6 +84,10 @@ php artisan queue:work
 php artisan test
 ```
 
+## Documentação
+
+Documentação disponível [aqui](./docs/documentacao.md).
+
 ## Observações
 
 - O Laravel cria alguns arquivos de IA automaticamente, como `AGENTS.md`. Eles foram removidos. No `.gitignore` ainda constam alguns desses arquivos.
@@ -97,7 +101,8 @@ php artisan test
 - O padrão de arquitetura escolhido é o MVC, pois é a arquitetura utilizada pelo Laravel.
 - Em produção precisaríamos de uma forma de manter o worker do Laravel rodando para enviar e-mails. As opções incluem Supervisor, serviços do systemd, um cron job verificando se o worker está rodando, etc.
 - O código foi formatado automaticamente usando o `pint` (PHP) e o `npx vp check --fix`.
+- O código passa no CI check do Github Actions.
 
 ## Bugs conhecidos
 
-- O Laravel starter kit cria alguns componentes em inglês automaticamente. A maioria deles não foi traduzido.
+- O Laravel starter kit cria alguns componentes em inglês automaticamente. A maioria deles não foi traduzido por falta de tempo.
