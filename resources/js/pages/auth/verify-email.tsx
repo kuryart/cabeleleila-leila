@@ -13,8 +13,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
 
             {status === 'verification-link-sent' && (
                 <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    A new verification link has been sent to the email address
-                    you provided during registration.
+                    Um novo link de verificação foi enviado para o seu email.
                 </div>
             )}
 
@@ -23,7 +22,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
                     <>
                         <Button disabled={processing} variant="secondary">
                             {processing && <Spinner />}
-                            Resend verification email
+                            Reinviar email de verificação
                         </Button>
 
                         <TextLink
@@ -40,7 +39,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
 }
 
 VerifyEmail.layout = {
-    title: 'Email verification',
+    title: 'Verificação de email',
     description:
-        'Please verify your email address by clicking on the link we just emailed to you.',
+        'Por favor verifique seu email clicando no link que você recebeu',
 };
