@@ -110,8 +110,8 @@ class AppointmentSchedulerTest extends TestCase
 
     public function test_available_slots_respects_business_hours_and_bookings(): void
     {
-        // 2026-12-14 é uma segunda-feira
-        $date = Date::parse('2026-12-14');
+        // 2026-12-31 é uma quinta-feira
+        $date = Date::parse('2026-12-31');
         $client = User::factory()->create();
         $s = Service::factory()->create(['duration_minutes' => 60]);
 

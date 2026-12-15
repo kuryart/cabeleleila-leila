@@ -16,7 +16,7 @@
 - Criar sistema de agendamento (backend)
 - Regra dos 2 dias
 - Dois usuários diferentes não podem escolher o mesmo horário
-- Criar mutex para evitar que dois usuários agendem ao mesmo tempo
+- Criar mutex para evitar que dois usuários agendem ao mesmo tempo (race condition)
 
 ## Fase 4
 

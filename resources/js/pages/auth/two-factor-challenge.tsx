@@ -23,18 +23,18 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: 'Recovery code',
+                title: 'Código de recuperação',
                 description:
-                    'Please confirm access to your account by entering one of your emergency recovery codes.',
-                toggleText: 'login using an authentication code',
+                    'Por favor confirme o acesso à sua conta inserindo um dos seus códigos de recuperação de emergência',
+                toggleText: 'login utilizando código de autenticação',
             };
         }
 
         return {
             title: 'Authentication code',
             description:
-                'Enter the authentication code provided by your authenticator application.',
-            toggleText: 'login using a recovery code',
+                'Insira o código de autenticação providenciado pelo seu aplicativo de autenticação',
+            toggleText: 'login utilizando um código de recuperação',
         };
     }, [showRecoveryInput]);
 
@@ -67,7 +67,7 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         name="recovery_code"
                                         type="text"
-                                        placeholder="Enter recovery code"
+                                        placeholder="Insira o código de recuperação"
                                         autoFocus={showRecoveryInput}
                                         required
                                     />
@@ -109,7 +109,7 @@ export default function TwoFactorChallenge() {
                                 className="w-full"
                                 disabled={processing}
                             >
-                                Continue
+                                Continuar
                             </Button>
 
                             <div className="text-center text-sm text-muted-foreground">

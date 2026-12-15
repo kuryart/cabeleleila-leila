@@ -101,8 +101,7 @@ Documentação disponível [aqui](./docs/documentacao.md).
 - O padrão de arquitetura escolhido é o MVC, pois é a arquitetura utilizada pelo Laravel.
 - Em produção precisaríamos de uma forma de manter o worker do Laravel rodando para enviar e-mails. As opções incluem Supervisor, serviços do systemd, um cron job verificando se o worker está rodando, etc.
 - O código foi formatado automaticamente usando o `pint` (PHP) e o `npx vp check --fix`.
-- O código passa no CI check do Github Actions.
-
-## Bugs conhecidos
-
-- O Laravel starter kit cria alguns componentes em inglês automaticamente. A maioria deles não foi traduzido por falta de tempo.
+- O código passa no CI check do Github Actions. ✅
+- Muitas escolhas podem ser tomadas para uma aplicação em produção. Nginx, RabbitMQ, Redis, Load Balancers, etc. Para a aplicação em questão, tudo isso seria overkill. Uma hospedagem simples num VPSda hostinger ou hostgator já resolveriam, mas também seria possível utilizar a Digital Ocean, por exemplo. AWS e Azure também seria overkill.
+- Seria possível criar um test coverage utilizando PCOV e XDebug, conforme descrito neste [site](https://laravel-news.com/generate-code-coverage-in-laravel-with-pcov), porém isso exigiria a instalação do PCOV e do XDebug, dificultando o processo. Por isso, não foi criado test coverage.
+- Foram adotados testes de integração (feature), porém não testes unitários.
